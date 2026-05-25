@@ -23,6 +23,7 @@ wheels/
 
 # Virtual Environment
 venv/
+.venv/
 .env
 
 # Data
@@ -47,6 +48,9 @@ dbt/vyapar360_analytics/dbt_packages/
 dbt/vyapar360_analytics/logs/
 
 # Power BI / OS
-*.pbix
+# *.pbix (Optionally commit if <90MB; if larger, use GitHub Release attachments or Git LFS)
+*.pbitmp
+*.tmp
+*.bak
 .DS_Store
 Thumbs.db

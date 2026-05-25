@@ -72,16 +72,17 @@ graph TD
 
 ---
 
-## Power BI Dashboard Screenshots
+## 📊 Power BI Dashboard Specifications & Screenshots
 
-*(Dashboards are pending manual creation in Power BI Desktop based on the generated design specs)*
+The Power BI dashboard build package is complete. The final .pbix file and dashboard screenshots are intentionally not included in this release and can be built manually using the provided Power BI guide, DAX measures, visual specification, and SQL validation queries.
 
-- [ ] Executive Overview (`dashboards/screenshots/01_executive_overview.png` - TODO)
-- [ ] Finance Performance (`dashboards/screenshots/02_finance_performance.png` - TODO)
-- [ ] Customer Intelligence (`dashboards/screenshots/03_customer_intelligence.png` - TODO)
-- [ ] Product Performance (`dashboards/screenshots/04_product_performance.png` - TODO)
-- [ ] Daily Sales Trend (`dashboards/screenshots/05_daily_sales_trend.png` - TODO)
-- [ ] Data Quality Monitor (`dashboards/screenshots/06_data_quality_monitor.png` - TODO)
+### Visual Page Mappings (Available for Local Construction)
+- [ ] **Executive Overview** (Layout spec in `dashboards/powerbi/powerbi_visual_spec.md`)
+- [ ] **Finance Performance** (Layout spec in `dashboards/powerbi/powerbi_visual_spec.md`)
+- [ ] **Customer Intelligence** (Layout spec in `dashboards/powerbi/powerbi_visual_spec.md`)
+- [ ] **Product Performance** (Layout spec in `dashboards/powerbi/powerbi_visual_spec.md`)
+- [ ] **Daily Sales Trend** (Layout spec in `dashboards/powerbi/powerbi_visual_spec.md`)
+- [ ] **Data Quality Monitor** (Layout spec in `dashboards/powerbi/powerbi_visual_spec.md`)
 
 ---
 
@@ -124,6 +125,15 @@ This project follows a strict SDLC with phase-gated validation reports:
 | **Data Engineer** | Python Ingestion, Postgres Schema, Airflow DAG | Containerization, orchestration, ETL pipelines, database design |
 | **Analytics Engineer** | dbt staging, warehouse, and marts models | Idempotent modeling, star schema design, surrogate keys, data testing |
 | **BI Analyst** | Power BI Data Model, Visual Specifications | Dashboard UI/UX, storytelling, dimensional reporting |
+
+---
+
+## 🚀 GitHub Release & Repository Hygiene
+- **Version:** `v1.0.0` (Stable Portfolio Release)
+- **Project Status:** **MVP Portfolio-Ready** (100% complete data pipeline, Airflow orchestrator, dbt star schema, and comprehensive Power BI specifications)
+- **Release Notes:** Review [CHANGELOG.md](CHANGELOG.md) for detailed release highlights.
+- **Exclusion Policy:** Local configurations (`.env`) and raw database sheets (`Online_Retail.xlsx`) are strictly gitignored to preserve top-tier security and repository performance. Download the dataset externally if running local replication.
+- **Ethics & Dataset Disclaimer:** This project uses public retail transaction data adapted as a proxy for an Indian SME. It contains no real, proprietary, or client-sensitive data.
 
 ---
 

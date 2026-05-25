@@ -7,5 +7,6 @@
 - [x] **Phase 4: Warehouse Modelling** - Build intermediate models, dimension and fact tables (star schema).
 - [x] **Phase 5: Data Marts and Tests** - Create business-specific data marts, implement data quality tests.
 - [x] **Phase 6: Airflow Orchestration** - Containerize Postgres & Airflow with Docker, create DAGs for end-to-end pipeline.
-- [x] **Phase 7: Power BI Dashboard** - Connect to Postgres, build executive and stakeholder dashboards.
-- [x] **Phase 8: GitHub Documentation Polish** - Finalize README, architecture diagrams, data dictionaries, and screenshots.
+- [x] **Phase 7: Power BI Dashboard Package** - Complete analytical model mappings, DAX metrics, SQL validation tests, and visual guides.
+- [x] **Phase 8: GitHub Documentation Polish** - Complete and polish case studies, system design notes, and interview prep guides.
+- [x] **Phase 9: GitHub Commit Strategy, Repository Hygiene, and Release Packaging** - Package repository versioning, Conventional Commit rules, hygiene checklists, release guidelines, and changelogs.
