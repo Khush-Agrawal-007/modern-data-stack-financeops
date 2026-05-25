@@ -1,0 +1,62 @@
+version: 2
+
+models:
+  - name: mart_finance_monthly
+    description: "Monthly CFO/finance reporting."
+    columns:
+      - name: year_number
+        tests:
+          - not_null
+      - name: month_number
+        tests:
+          - not_null
+      - name: financial_year
+        tests:
+          - not_null
+
+  - name: mart_customer_rfm
+    description: "Customer segmentation for sales and retention insights."
+    columns:
+      - name: customer_key
+        tests:
+          - not_null
+          - unique
+      - name: customer_segment
+        tests:
+          - not_null
+
+  - name: mart_product_performance
+    description: "Product and inventory-style performance reporting."
+    columns:
+      - name: product_key
+        tests:
+          - not_null
+          - unique
+      - name: stock_code
+        tests:
+          - not_null
+      - name: product_category
+        tests:
+          - not_null
+
+  - name: mart_daily_sales
+    description: "Daily trend reporting for dashboard time-series."
+    columns:
+      - name: date_key
+        tests:
+          - not_null
+          - unique
+      - name: date_day
+        tests:
+          - not_null
+
+  - name: mart_data_quality
+    description: "Data quality monitoring mart for production credibility."
+    columns:
+      - name: quality_metric
+        tests:
+          - not_null
+          - unique
+      - name: severity
+        tests:
+          - not_null

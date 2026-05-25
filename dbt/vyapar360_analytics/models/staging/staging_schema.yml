@@ -1,0 +1,51 @@
+version: 2
+
+models:
+  - name: stg_online_retail
+    description: "Staging model for Online Retail dataset. Standardizes formatting, calculates gross amount, and flags data quality issues without removing rows."
+    columns:
+      - name: raw_row_id
+        description: "Primary key for raw table"
+        tests:
+          - not_null
+          - unique
+      - name: invoice_no
+        description: "Invoice number"
+        tests:
+          - not_null
+      - name: stock_code
+        description: "Product code"
+        tests:
+          - not_null
+      - name: quantity
+        description: "Quantity of each product per transaction"
+        tests:
+          - not_null
+      - name: unit_price
+        description: "Unit price of the product"
+        tests:
+          - not_null
+      - name: invoice_date
+        description: "Timestamp of the transaction"
+        tests:
+          - not_null
+      - name: is_cancelled
+        description: "Flag indicating if the invoice is a cancellation (Starts with C)"
+        tests:
+          - accepted_values:
+              values: [true, false]
+      - name: is_valid_quantity
+        description: "Flag indicating if the quantity is valid (Not null, not zero)"
+        tests:
+          - accepted_values:
+              values: [true, false]
+      - name: is_valid_unit_price
+        description: "Flag indicating if the unit price is valid (Not null, strictly greater than zero)"
+        tests:
+          - accepted_values:
+              values: [true, false]
+      - name: has_customer_id
+        description: "Flag indicating if the customer ID is present"
+        tests:
+          - accepted_values:
+              values: [true, false]

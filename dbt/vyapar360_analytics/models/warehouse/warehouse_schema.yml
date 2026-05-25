@@ -1,0 +1,80 @@
+version: 2
+
+models:
+  - name: dim_date
+    description: "Date dimension table. Contains calendar attributes and Indian Financial Year logic."
+    columns:
+      - name: date_key
+        description: "Primary key (integer format YYYYMMDD)"
+        tests:
+          - unique
+          - not_null
+      - name: date_day
+        description: "Standard SQL date type"
+        tests:
+          - not_null
+
+  - name: dim_customer
+    description: "Customer dimension table. Tracks customer purchase history statistics and aggregates."
+    columns:
+      - name: customer_key
+        description: "Primary key generated via md5 hash of customer_id"
+        tests:
+          - unique
+          - not_null
+      - name: customer_id
+        description: "Customer business key (standardized string)"
+        tests:
+          - not_null
+
+  - name: dim_product
+    description: "Product dimension table. Classifies stock_codes into postage/service or retail categories."
+    columns:
+      - name: product_key
+        description: "Primary key generated via md5 hash of stock_code"
+        tests:
+          - unique
+          - not_null
+      - name: stock_code
+        description: "Product stock code"
+        tests:
+          - not_null
+
+  - name: fact_sales
+    description: "Sales fact table. Grain is one row per transaction invoice-product line."
+    columns:
+      - name: sales_key
+        description: "Primary key generated via md5 hash of raw_row_id + invoice_no + stock_code"
+        tests:
+          - unique
+          - not_null
+      - name: raw_row_id
+        description: "Raw load sequence ID"
+        tests:
+          - unique
+          - not_null
+      - name: invoice_no
+        description: "Invoice transaction reference number"
+        tests:
+          - not_null
+      - name: date_key
+        description: "Foreign key reference to dim_date"
+        tests:
+          - not_null
+          - relationships:
+              to: ref('dim_date')
+              field: date_key
+      - name: customer_key
+        description: "Foreign key reference to dim_customer"
+        tests:
+          - not_null
+          - relationships:
+              to: ref('dim_customer')
+              field: customer_key
+      - name: product_key
+        description: "Foreign key reference to dim_product"
+        tests:
+          - not_null
+          - relationships:
+              to: ref('dim_product')
+              field: product_key

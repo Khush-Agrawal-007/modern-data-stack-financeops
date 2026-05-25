@@ -1,0 +1,52 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# Virtual Environment
+venv/
+.env
+
+# Data
+data/raw/*
+data/processed/*
+!data/sample/
+*.csv
+*.xlsx
+*.xlsm
+
+# Jupyter
+.ipynb_checkpoints
+
+# Logs
+airflow/logs/*
+logs/
+*.log
+
+# dbt
+dbt/vyapar360_analytics/target/
+dbt/vyapar360_analytics/dbt_packages/
+dbt/vyapar360_analytics/logs/
+
+# Power BI / OS
+*.pbix
+.DS_Store
+Thumbs.db
